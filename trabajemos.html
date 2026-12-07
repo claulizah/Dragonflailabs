@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudia Acosta — Construyo productos digitales con IA</title>
+<meta name="description" content="15 años en QA y Release Management en banca y fintech. Hoy construyo agentes, apps y auditorías de calidad con IA. Proyectos puntuales o posiciones fijas.">
+<meta property="og:title" content="Claudia Acosta — Construyo productos digitales con IA">
+<meta property="og:description" content="De la idea a algo funcionando — rápido, y sin que se rompa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   MARCA — mismos tokens que index.html/regalos.html de dragonflailabs.com,
+   para que esta página se sienta parte del sitio y no algo pegado encima.
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --tinta:#201A2E;
+  --tinta-suave:#756B85;
+  --tinta-tenue:#9C93AC;
+  --violeta:#7A4AD6;
+  --violeta-osc:#5F35B0;
+  --coral:#D64A96;
+  --cyan:#24A88A;
+  --fondo:#F8F7F3;
+  --fondo-tenue:#F1EAF3;
+  --superficie:#FFFFFF;
+  --linea:rgba(32,26,46,.08);
+  --ala:linear-gradient(135deg,var(--cyan) 0%,var(--violeta) 55%,var(--coral) 100%);
+  --sombra:0 14px 40px rgba(32,26,46,.10);
+  --radio:16px;
+  --ancho:1080px;
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; background:var(--fondo); color:var(--tinta);
+  font-family:'Inter',-apple-system,system-ui,sans-serif; font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{ font-family:'Space Grotesk','Inter',sans-serif; font-weight:600; line-height:1.15; text-wrap:balance; margin:0; }
+p{ margin:0; }
+a{ color:var(--violeta); }
+img{ max-width:100%; }
+
+.envoltura{ max-width:var(--ancho); margin:0 auto; padding:0 22px; }
+section{ padding:64px 0; }
+.ojo{ font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; color:var(--violeta); font-weight:700; margin-bottom:12px; }
+
+/* ── barra ── */
+.barra{
+  position:sticky; top:0; z-index:50; background:rgba(251,250,255,.92);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--linea);
+}
+.barra .envoltura{ display:flex; align-items:center; justify-content:space-between; height:62px; gap:16px; }
+.marca{ display:flex; align-items:center; gap:9px; font-weight:700; color:var(--tinta); text-decoration:none; font-size:1.02rem; }
+.marca .bicho{ flex:0 0 auto; display:block; }
+.barra nav{ display:flex; gap:20px; align-items:center; }
+.barra nav a:not(.btn){ color:var(--tinta-suave); text-decoration:none; font-size:.92rem; font-weight:500; }
+.barra nav a:not(.btn):hover{ color:var(--violeta); }
+@media (max-width:760px){ .barra nav a:not(.btn){ display:none; } }
+
+/* ── botones ── */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--violeta); color:#fff; text-decoration:none; font-weight:600;
+  padding:13px 24px; border-radius:999px; border:none; cursor:pointer;
+  font-family:inherit; font-size:1rem; transition:transform .15s ease, background .15s ease;
+}
+.btn:hover{ background:var(--violeta-osc); transform:translateY(-1px); }
+.btn.chico{ padding:9px 18px; font-size:.9rem; }
+.btn.linea{ background:transparent; color:var(--violeta); border:1.6px solid var(--violeta); }
+.btn.linea:hover{ background:var(--violeta); color:#fff; }
+.btn.wa{ background:var(--cyan); }
+.btn.wa:hover{ background:#2FA786; }
+.btn.coral{ background:var(--coral); }
+.btn.coral:hover{ background:#B93579; }
+
+/* ── hero ── */
+.hero{ padding:68px 0 56px; text-align:center; }
+.hero .envoltura{ max-width:760px; }
+.hero h1{ font-size:clamp(2rem,5vw,3rem); margin-bottom:20px; }
+.hero .entrada{ font-size:1.12rem; color:var(--tinta-suave); margin:0 auto 30px; max-width:62ch; }
+.acciones{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center; }
+.liga-pdf{ display:block; margin-top:18px; font-size:.9rem; color:var(--tinta-suave); }
+.liga-pdf a{ font-weight:600; }
+
+/* ── tarjetas de servicio ── */
+.servicios{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+@media (max-width:700px){ .servicios{ grid-template-columns:1fr; } }
+.servicio{
+  background:var(--superficie); border:1px solid var(--linea); border-radius:var(--radio);
+  padding:26px 24px;
+}
+.servicio .icono{
+  width:46px; height:46px; border-radius:12px; background:var(--fondo-tenue);
+  display:flex; align-items:center; justify-content:center; font-size:1.35rem; margin-bottom:14px;
+}
+.servicio h3{ font-size:1.08rem; margin-bottom:8px; }
+.servicio p{ color:var(--tinta-suave); font-size:.95rem; }
+
+/* ── portafolio ── */
+.portafolio{ background:var(--superficie); border-block:1px solid var(--linea); }
+.proyectos{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+@media (max-width:700px){ .proyectos{ grid-template-columns:1fr; } }
+.proyecto{
+  border:1px solid var(--linea); border-radius:var(--radio); padding:24px;
+  display:flex; flex-direction:column; gap:10px; transition:box-shadow .15s ease, transform .15s ease;
+}
+.proyecto:hover{ box-shadow:var(--sombra); transform:translateY(-2px); }
+.proyecto .nombre-fila{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.proyecto h3{ font-size:1.12rem; }
+.proyecto h3 a{ color:var(--tinta); text-decoration:none; }
+.proyecto h3 a:hover{ color:var(--violeta); }
+.proyecto .dominio{ font-size:.82rem; color:var(--tinta-tenue); font-weight:500; }
+.proyecto .gancho{ font-weight:600; color:var(--violeta-osc); font-size:.95rem; }
+.proyecto .desc{ color:var(--tinta-suave); font-size:.92rem; }
+.proyecto.destacado{ grid-column:1 / -1; background:var(--fondo-tenue); border-color:transparent; }
+
+/* ── cómo trabajo ── */
+.como-trabajo{ display:grid; grid-template-columns:1fr 1fr; gap:36px; }
+@media (max-width:700px){ .como-trabajo{ grid-template-columns:1fr; gap:28px; } }
+.como-trabajo h3{ font-size:1.05rem; margin-bottom:14px; }
+.lista-llana{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.lista-llana li{ display:flex; gap:10px; align-items:flex-start; font-size:.96rem; color:var(--tinta-suave); }
+.lista-llana .tic{ color:var(--cyan); font-weight:700; flex:0 0 auto; }
+
+/* ── hablemos ── */
+.hablemos{ background:var(--ala); color:#fff; border-radius:26px; padding:52px 34px; text-align:center; }
+.hablemos h2{ font-size:clamp(1.6rem,4vw,2.2rem); margin-bottom:14px; color:#fff; }
+.hablemos p{ opacity:.92; max-width:56ch; margin:0 auto 26px; }
+.hablemos .acciones{ margin-bottom:6px; }
+.hablemos .btn{ background:#fff; color:var(--violeta-osc); }
+.hablemos .btn:hover{ background:#F3F1FF; }
+.hablemos .btn.linea{ background:transparent; color:#fff; border-color:rgba(255,255,255,.7); }
+.hablemos .btn.linea:hover{ background:rgba(255,255,255,.14); }
+
+footer{ padding:40px 0 60px; color:var(--tinta-suave); font-size:.9rem; border-top:1px solid var(--linea); }
+footer .envoltura{ display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+footer .firma{ display:flex; align-items:center; gap:7px; text-decoration:none; color:var(--tinta-suave); }
+footer .firma:hover{ color:var(--violeta); }
+footer .firma img{ opacity:.8; }
+
+:focus-visible{ outline:2.5px solid var(--violeta); outline-offset:3px; border-radius:4px; }
+@media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <div class="envoltura">
+    <a class="marca" href="#inicio"><img class="bicho" src="logo-mark.png" alt="" width="26" height="26"> Claudia Acosta</a>
+    <nav>
+      <a href="#que-hago">Qué puedo hacer</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#como-trabajo">Cómo trabajo</a>
+      <a class="btn chico" href="#hablemos">Hablemos</a>
+    </nav>
+  </div>
+</div>
+
+<section class="hero" id="inicio">
+  <div class="envoltura">
+    <p class="ojo">Construyo con IA</p>
+    <h1>De la idea a algo funcionando — rápido, y sin que se rompa</h1>
+    <p class="entrada">
+      Soy Claudia Acosta. Pasé 15 años en QA y Release Management cuidando que nada se cayera en
+      banca y fintech (Citi, HSBC, Banorte). Hoy uso esa misma disciplina para construir productos
+      digitales con IA — para empresas que quieren moverse rápido sin arriesgar calidad.
+    </p>
+    <div class="acciones">
+      <a class="btn" href="#hablemos">Hablemos de tu proyecto</a>
+      <a class="btn linea" href="#portafolio">Ver lo que he construido</a>
+    </div>
+    <p class="liga-pdf">¿Prefieres algo que puedas reenviar? <a href="claudia-acosta-kit-prensa.pdf" target="_blank" rel="noopener">Descargar PDF ↓</a></p>
+  </div>
+</section>
+
+<section id="que-hago">
+  <div class="envoltura">
+    <p class="ojo">Qué puedo hacer por tu empresa</p>
+    <h2 style="font-size:1.9rem;margin-bottom:30px;">Cuatro formas de ayudarte a moverte más rápido</h2>
+    <div class="servicios">
+      <div class="servicio">
+        <div class="icono">🤖</div>
+        <h3>Agentes y automatización interna</h3>
+        <p>Tareas repetitivas, reportes, seguimiento de pendientes — agentes que hacen el trabajo que nadie quiere seguir haciendo a mano.</p>
+      </div>
+      <div class="servicio">
+        <div class="icono">📱</div>
+        <h3>Apps y productos a la medida</h3>
+        <p>De prototipo a algo que la gente ya usa, en días, no meses. Sin backend cuando no hace falta, con pagos integrados cuando sí.</p>
+      </div>
+      <div class="servicio">
+        <div class="icono">📊</div>
+        <h3>Entender a tu audiencia o clientes con datos</h3>
+        <p>Paneles, patrones de comportamiento, qué le interesa a tu gente antes de que lo sepa la competencia.</p>
+      </div>
+      <div class="servicio">
+        <div class="icono">✅</div>
+        <h3>QA y control de calidad</h3>
+        <p>Auditorías reales de producto — accesibilidad, funcionalidad, UX — para lo que ya tienes o lo que estás construyendo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portafolio" id="portafolio">
+  <div class="envoltura">
+    <p class="ojo">Lo que ya construí</p>
+    <h2 style="font-size:1.9rem;margin-bottom:30px;">Cinco productos reales, en vivo hoy</h2>
+    <div class="proyectos">
+      <article class="proyecto">
+        <div class="nombre-fila">
+          <h3><a href="https://zonaqro.com" target="_blank" rel="noopener">ZonaQro</a></h3>
+          <span class="dominio">zonaqro.com</span>
+        </div>
+        <p class="gancho">Plataforma de datos y descubrimiento local, con panel de administración real</p>
+        <p class="desc">Directorio, cupones y reseñas para negocios de Querétaro. Base de datos en vivo (Supabase), sitio y correo propios, más de 20 negocios fundadores ya dentro.</p>
+      </article>
+      <article class="proyecto">
+        <div class="nombre-fila">
+          <h3><a href="https://musicaleando.com" target="_blank" rel="noopener">Musicaleando</a></h3>
+          <span class="dominio">musicaleando.com</span>
+        </div>
+        <p class="gancho">Producto de descubrimiento de contenido con comunidad activa</p>
+        <p class="desc">Plataforma y canal para descubrir música y artistas nuevos, pensada para generar datos útiles de audiencia para quien organiza eventos.</p>
+      </article>
+      <article class="proyecto">
+        <div class="nombre-fila">
+          <h3><a href="https://mimx.store" target="_blank" rel="noopener">mimx</a></h3>
+          <span class="dominio">mimx.store</span>
+        </div>
+        <p class="gancho">Sitios funcionando en 72 horas, para negocios reales</p>
+        <p class="desc">Conversión del catálogo de WhatsApp de un negocio en una tienda en línea profesional, lista para vender.</p>
+      </article>
+      <article class="proyecto">
+        <div class="nombre-fila">
+          <h3><a href="https://dragonflaiqa.com" target="_blank" rel="noopener">DragonflaiQA</a></h3>
+          <span class="dominio">dragonflaiqa.com</span>
+        </div>
+        <p class="gancho">Auditorías de calidad automatizadas de principio a fin</p>
+        <p class="desc">Generador de casos de prueba, escaneo de accesibilidad real (axe-core), revisión de UX por captura, y reporte final en Word — todo corriendo con IA.</p>
+      </article>
+      <article class="proyecto destacado">
+        <div class="nombre-fila">
+          <h3><a href="https://dragonflailabs.com" target="_blank" rel="noopener">DragonflAI Labs — apps-regalo</a></h3>
+          <span class="dominio">dragonflailabs.com</span>
+        </div>
+        <p class="gancho">Personalización a escala, sin backend, con pagos integrados</p>
+        <p class="desc">18 plantillas de apps de regalo, cada una personalizada por cliente (nombre, mensajes, colores), con cobro por Stripe y entrega en minutos. El mismo sitio donde estás ahora.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="como-trabajo">
+  <div class="envoltura">
+    <p class="ojo">Cómo trabajo</p>
+    <h2 style="font-size:1.9rem;margin-bottom:30px;">Herramientas y respaldo</h2>
+    <div class="como-trabajo">
+      <div>
+        <h3>Con qué construyo</h3>
+        <ul class="lista-llana">
+          <li><span class="tic">✓</span><span>Claude / agentes de IA como herramienta principal de desarrollo</span></li>
+          <li><span class="tic">✓</span><span>Sin servidor cuando se puede</span></li>
+          <li><span class="tic">✓</span><span>Stripe para pagos, Supabase cuando se necesita base de datos real</span></li>
+          <li><span class="tic">✓</span><span>GitHub Pages / Cloudflare para hosting</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certificaciones y respaldo</h3>
+        <ul class="lista-llana">
+          <li><span class="tic">✓</span><span>ISTQB Foundation</span></li>
+          <li><span class="tic">✓</span><span>Scrum Master certificada</span></li>
+          <li><span class="tic">✓</span><span>Claude 101 — Anthropic</span></li>
+          <li><span class="tic">✓</span><span>Inglés C1 (EF SET)</span></li>
+          <li><span class="tic">✓</span><span>15 años en QA, 4 en Release Management (Citi, HSBC, Banorte, AXA, UL Solutions)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:12px;" id="hablemos">
+  <div class="envoltura">
+    <div class="hablemos">
+      <h2>¿Tienes un proyecto, o buscas a alguien en tu equipo?</h2>
+      <p>Abierta a ambos: un proyecto puntual que necesite construirse rápido, o una posición donde esta forma de trabajar sume. Cuéntame qué estás resolviendo y vemos si puedo ayudar.</p>
+      <div class="acciones">
+        <a class="btn wa" id="ligaWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn linea" href="mailto:contacto@dragonflailabs.com">contacto@dragonflailabs.com</a>
+        <a class="btn linea" href="https://www.linkedin.com/in/claudiaacostaqa/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="liga-pdf" style="color:rgba(255,255,255,.85);">o <a href="claudia-acosta-kit-prensa.pdf" target="_blank" rel="noopener" style="color:#fff;">descarga el PDF</a> para reenviarlo directo</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="envoltura">
+    <span>© <span id="anio"></span> Claudia Acosta · Querétaro, México</span>
+    <a class="firma" href="index.html"><img src="logo-mark.png" alt="" width="18" height="18"> DragonflAI Labs — esto también lo construyo</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById("anio").textContent = new Date().getFullYear();
+const waTexto = encodeURIComponent("Hola Claudia, vi tu página de trabajemos y quiero platicar de un proyecto.");
+document.getElementById("ligaWa").href = "https://wa.me/524411310704?text=" + waTexto;
+</script>
+
+</body>
+</html>
